@@ -1,0 +1,111 @@
+# CLAUDE.md — chinmoysarkar.com Portfolio
+
+Guidance for Claude Code when working in this repository.
+
+## Project Goal
+
+Build a fast, secure, professional personal portfolio for **Chinmoy Sarkar**, publicly available at **https://chinmoysarkar.com**. Anyone can visit and find it, so SEO, performance and accessibility matter. Hosting must stay **free** (no Hostinger hosting plan, no paid add-ons unless the owner explicitly chooses them).
+
+## Repository Layout
+
+```
+.
+├── CLAUDE.md                  # this file
+├── .github/workflows/deploy.yml   # CI: lint → build → wrangler deploy (on push to main)
+└── portfolio/                 # the Next.js app (run all npm commands here)
+    ├── src/app/               # App Router: layout.tsx, page.tsx, globals.css
+    ├── src/components/        # Nav, Icons, ...
+    ├── src/data/site.ts       # Single source of truth for personal content
+    ├── public/                # Static assets (images, favicon, resume PDF)
+    ├── next.config.ts         # output: "export" (static), images unoptimized
+    └── wrangler.jsonc         # Cloudflare config, serves ./out
+```
+
+## Tech Stack
+
+- **Next.js 16** (App Router) with **`output: "export"`** → fully static site in `portfolio/out`
+- **React 19**, **TypeScript**, **Tailwind CSS 4**
+- **Hosting:** Cloudflare (static assets via Wrangler), domain registered at Hostinger with DNS/nameservers on Cloudflare
+- Do **not** rewrite to another framework. Keep the site static.
+
+> **Important:** `portfolio/AGENTS.md` warns this Next.js version has breaking changes. Before writing Next.js code, read the relevant guide in `portfolio/node_modules/next/dist/docs/` and heed deprecation notices.
+
+## Commands (run from `portfolio/`)
+
+```bash
+npm install        # install deps
+npm run dev        # local dev server
+npm run lint       # ESLint (CI runs this)
+npm run build      # static export to ./out (CI runs this)
+npx wrangler@4 deploy   # manual deploy (normally done by CI)
+```
+
+Before finishing any change: `npm run lint` and `npm run build` must pass.
+
+## Deployment
+
+- Push to `main` triggers `.github/workflows/deploy.yml`: `npm ci` → lint → build → `wrangler deploy`.
+- Deploy runs only if the repo secret `CLOUDFLARE_API_TOKEN` is set (plus `CLOUDFLARE_ACCOUNT_ID`). Otherwise it is skipped.
+- Custom domain `chinmoysarkar.com` is attached in Cloudflare; HTTPS is automatic.
+- Static-only constraints: no API routes, no server actions, no `next/image` optimization, no middleware, no runtime server features. If a backend is ever needed, discuss cost and security first.
+
+## Content Rules
+
+- Keep personal content (name, bio, projects, skills, experience, links, contact) in `src/data/site.ts`, not hard-coded across components.
+- Do not invent facts, employers, projects, metrics or testimonials. Ask the owner or use clearly marked placeholders.
+- Typical sections: Hero, About, Skills, Projects, Experience, Contact, footer with social links.
+
+## Performance Guidelines
+
+- Prefer static, server-rendered components; add `"use client"` only when interactivity requires it.
+- Avoid heavy libraries and animations; keep JS minimal.
+- Resize images to displayed size; prefer WebP/AVIF; lazy-load below-the-fold images; always set `width`/`height` to prevent layout shift.
+- Minimal fonts (use `next/font` self-hosting, few weights); no unnecessary third-party scripts.
+- Target Lighthouse ≥ 90 on Performance, Accessibility, Best Practices and SEO, tested on mobile.
+
+## SEO & Discoverability
+
+- Set proper `metadata` in `layout.tsx`: title, description, canonical URL (`https://chinmoysarkar.com`), Open Graph and Twitter cards, and an OG image.
+- Use semantic HTML (`header`, `main`, `section`, `footer`), one `h1` per page, ordered headings.
+- Add `robots.txt` and `sitemap.xml` (static, via App Router `robots.ts` / `sitemap.ts` with `export const dynamic = "force-static"`).
+- Add JSON-LD `Person` structured data.
+- Descriptive `alt` text on all images; meaningful link text.
+
+## Accessibility & Responsive Design
+
+- Mobile-first layout; verify at ~360px, tablet and desktop.
+- Sufficient color contrast, visible focus states, keyboard-navigable nav, `prefers-reduced-motion` respected, support for light/dark if added.
+
+## Security Rules
+
+- **Never** put API keys, tokens, passwords or private data in frontend code or the repo. Secrets live only in GitHub Actions secrets / Cloudflare.
+- Do not commit `.env*` files or `.claude/settings.local.json`.
+- Keep dependencies updated; review `npm audit` results.
+- Contact form (if added): use a third-party form service or a `mailto:` link rather than a custom server; protect against spam (e.g. Cloudflare Turnstile).
+- Use `rel="noopener noreferrer"` on external links opened in new tabs.
+
+## Code Style
+
+- TypeScript strict; no `any` without reason.
+- Small, focused components in `src/components/`; Tailwind utility classes for styling.
+- Match existing conventions before introducing new patterns; don't add dependencies without a clear need.
+
+## Git Workflow
+
+- Work on `main` or feature branches; commit only when asked.
+- Clear conventional-style messages (`feat:`, `fix:`, `docs:`, `chore:`).
+- Never commit secrets, `node_modules`, `.next`, or `out`.
+
+## Cost Notes
+
+- Cloudflare free plan only; the Hostinger domain renewal is the only recurring cost.
+- Check Cloudflare's current free-plan limits before relying on new features.
+
+## Open Items / Next Steps
+
+- [ ] Replace placeholder content in `src/data/site.ts` with real details
+- [ ] Add profile photo, project images and resume PDF to `public/`
+- [ ] Add `robots`, `sitemap`, OG image and JSON-LD
+- [ ] Set `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in GitHub secrets
+- [ ] Confirm `chinmoysarkar.com` custom domain + HTTPS active in Cloudflare
+- [ ] Run Lighthouse on mobile and fix issues
