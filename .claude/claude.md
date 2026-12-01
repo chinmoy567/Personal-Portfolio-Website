@@ -125,3 +125,28 @@ Build and review this site as a **senior software engineer with 15 years of expe
 - [ ] Set `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in GitHub secrets
 - [ ] Confirm `chinmoysarkar.com` custom domain + HTTPS active in Cloudflare
 - [ ] Run Lighthouse on mobile and fix issues
+
+## Design Rules (owner-mandated)
+
+### Color palette — use ONLY these four colors
+Sampled from the owner's palette screenshot. No other colors anywhere (no extra accents, no default Tailwind palette colors, no gradients to other hues, no pure black or white). Tints are allowed only as opacity of these four.
+
+| Token | Hex | Suggested use |
+|---|---|---|
+| `--color-ink` | `#131B2B` | Page background / darkest text on light |
+| `--color-navy` | `#2F4A63` | Cards, surfaces, borders |
+| `--color-teal` | `#5B91A3` | Links, buttons, accents |
+| `--color-mint` | `#CFEAE0` | Primary text on dark, light surfaces |
+
+Define them once as CSS variables / Tailwind theme tokens in `globals.css` and reference only the tokens. Check text contrast (WCAG AA) for every pairing; e.g. teal on ink is fine for large text and links, navy on ink is for surfaces and borders, not body text.
+
+### No AI-generated look
+- Never produce generic "AI slop" UI: purple/blue gradients, glows, gradient text, glossy blobs, emoji as icons or labels, "New ✨" badges, uppercase tracked micro-labels everywhere, pulsing elements, uneven spacing, stock hero cards.
+- Use the `unslop:unslop` skill (https://github.com/theclaymethod/unslop) when building and reviewing every UI change. It is installed as a plugin skill. Follow its order: direction, spacing, color, icons, copy, type, layout, details, motion.
+- Copy must read like a real person wrote it, not marketing filler.
+
+### Animation — minimal and cheap
+- Only what every developer normally uses: hover and focus transitions, a simple fade or small translate on scroll-in, smooth anchor scroll.
+- Animate only `opacity` and `transform`, 150–300ms, ease-out. No layout-shifting animation, no animation libraries, no scroll-jacking, no parallax, no looping or autoplay motion.
+- Pure CSS where possible; no JS animation. Must never hurt LCP, CLS, INP or the Lighthouse ≥ 90 targets.
+- Respect `prefers-reduced-motion` (disable all non-essential motion).

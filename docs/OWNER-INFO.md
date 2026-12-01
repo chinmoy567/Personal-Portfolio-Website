@@ -26,3 +26,9 @@ Facebook and Instagram are personal accounts. Keep them in the content file but 
 ## Owner requirement: everything editable without touching code
 
 Every piece of content must be changeable without editing component code: text, images, links, projects, skills, section visibility and order. See `.claude/claude.md` (Content Rules).
+
+## Design decisions (2026-12-01)
+
+- Palette (from owner screenshot): `#131B2B`, `#2F4A63`, `#5B91A3`, `#CFEAE0`. Only these four colors. Full rules in `.claude/claude.md` (Design Rules).
+- Not AI-looking; use the `unslop:unslop` skill (https://github.com/theclaymethod/unslop) for UI work.
+- Animation: minimal, CSS-only, opacity/transform only, must not slow the site.
