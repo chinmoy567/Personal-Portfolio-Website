@@ -92,9 +92,22 @@ Before finishing any change: `npm run lint` and `npm run build` must pass.
 
 ## Git Workflow
 
-- Work on `main` or feature branches; commit only when asked.
+- Work on `main` or feature branches.
+- **After every change, however small or simple (a typo, a copy tweak, a style fix), commit it and then push it immediately.** Do not batch unrelated changes and do not wait to be asked. One logical change = one commit = one push.
+- Sequence: run the checks that apply (`npm run lint` / `npm run build` once the app exists), `git add` only the files you changed (no `git add -A`), `git commit`, then `git push`.
+- If a check fails, fix it before committing. If a push is rejected, `git pull --rebase` and push again; never force-push to `main`.
 - Clear conventional-style messages (`feat:`, `fix:`, `docs:`, `chore:`).
 - Never commit secrets, `node_modules`, `.next`, or `out`.
+
+## Engineering Standard
+
+Build and review this site as a **senior software engineer with 15 years of experience** who has shipped many production sites like it would. This describes the quality of the work, not the content of the site.
+
+- Choose the simplest design that meets the requirements; avoid cleverness, speculative abstractions and unnecessary dependencies.
+- Treat performance, accessibility, SEO and security as built-in requirements, not a final polish pass.
+- Write typed, small, readable, well-named components with one clear job; keep content in `src/data/site.ts`.
+- Verify before claiming done: lint, build, and check the result at mobile and desktop widths.
+- Content stays truthful. The owner's real background (see `docs/PRD.md`) is what the site presents. Never inflate years of experience, titles, employers, projects or metrics to match the engineering standard above.
 
 ## Cost Notes
 
