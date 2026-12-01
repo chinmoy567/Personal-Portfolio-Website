@@ -150,3 +150,11 @@ Define them once as CSS variables / Tailwind theme tokens in `globals.css` and r
 - Animate only `opacity` and `transform`, 150–300ms, ease-out. No layout-shifting animation, no animation libraries, no scroll-jacking, no parallax, no looping or autoplay motion.
 - Pure CSS where possible; no JS animation. Must never hurt LCP, CLS, INP or the Lighthouse ≥ 90 targets.
 - Respect `prefers-reduced-motion` (disable all non-essential motion).
+
+## Installed Skills (`.claude/skills/`)
+
+- `seo`: audit/fix meta, Open Graph, schema, sitemap, robots for static sites. Run before launch and after content changes.
+- `frontend-design`, `web-design-guidelines`, `react-best-practices`: design, UI/accessibility and React/Next.js performance review.
+- `unslop`: prose editing for copy. For UI polish use the plugin skill `unslop:unslop`.
+- Precedence: the Design Rules above (four-color palette, minimal animation) override any skill advice. Each skill folder has a `SOURCE.md` with its origin.
+- No skill can guarantee a top search ranking; rankings also depend on real content, backlinks and time.
