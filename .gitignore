@@ -1,0 +1,21 @@
+# Dependencies
+portfolio/node_modules/
+
+# Next.js build
+portfolio/.next/
+portfolio/out/
+
+# Environment
+.env*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Claude local settings
+.claude/settings.local.json

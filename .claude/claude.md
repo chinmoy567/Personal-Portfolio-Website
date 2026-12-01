@@ -13,10 +13,11 @@ Build a fast, secure, professional personal portfolio for **Chinmoy Sarkar**, pu
 ├── CLAUDE.md                  # this file
 ├── .github/workflows/deploy.yml   # CI: lint → build → wrangler deploy (on push to main)
 └── portfolio/                 # the Next.js app (run all npm commands here)
+    ├── content/               # JSON data files (site.json, seo.json) — all editable content
     ├── src/app/               # App Router: layout.tsx, page.tsx, globals.css
-    ├── src/components/        # Nav, Icons, ...
-    ├── src/data/site.ts       # Single source of truth for personal content
-    ├── public/                # Static assets (images, favicon, resume PDF)
+    ├── src/components/        # Hero, About, Projects, Education, Skills, Contact, Footer, ...
+    ├── src/lib/               # schema.ts (Zod validation), content.ts (typed loader)
+    ├── public/                # Static assets (images, favicon, resume PDF, OG image)
     ├── next.config.ts         # output: "export" (static), images unoptimized
     └── wrangler.jsonc         # Cloudflare config, serves ./out
 ```
@@ -51,9 +52,9 @@ Before finishing any change: `npm run lint` and `npm run build` must pass.
 
 ## Content Rules
 
-- Keep personal content (name, bio, projects, skills, experience, links, contact) in `src/data/site.ts`, not hard-coded across components.
+- Keep personal content in `portfolio/content/site.json` and `portfolio/content/seo.json`, not hard-coded across components. Content is validated at build time by Zod schemas in `src/lib/schema.ts`.
 - **Owner requirement: every piece of content must be editable without changing component code.** That means all text, images, links, projects, skills, experience, section visibility and order. Components only render data; they never contain personal facts, URLs, image paths or copy.
-- Store content as plain data files in `content/` (JSON or Markdown) and images in `public/`, so the owner edits a file or replaces an image and nothing else. Images are referenced by path from the data, with `alt` text in the data too.
+- Content lives as JSON files in `portfolio/content/` and images in `portfolio/public/`. The owner edits a file or replaces an image and nothing else. Images are referenced by path from the data, with `alt` text in the data too.
 - Owner facts and confirmed links live in `docs/OWNER-INFO.md`; use them as the source and keep them in sync.
 - Do not invent facts, employers, projects, metrics or testimonials. Ask the owner or use clearly marked placeholders.
 - Typical sections: Hero, About, Skills, Projects, Experience, Contact, footer with social links.
@@ -108,7 +109,7 @@ Build and review this site as a **senior software engineer with 15 years of expe
 
 - Choose the simplest design that meets the requirements; avoid cleverness, speculative abstractions and unnecessary dependencies.
 - Treat performance, accessibility, SEO and security as built-in requirements, not a final polish pass.
-- Write typed, small, readable, well-named components with one clear job; keep content in `src/data/site.ts`.
+- Write typed, small, readable, well-named components with one clear job; keep content in `portfolio/content/` JSON files.
 - Verify before claiming done: lint, build, and check the result at mobile and desktop widths.
 - Content stays truthful. The owner's real background (see `docs/PRD.md`) is what the site presents. Never inflate years of experience, titles, employers, projects or metrics to match the engineering standard above.
 
@@ -119,12 +120,17 @@ Build and review this site as a **senior software engineer with 15 years of expe
 
 ## Open Items / Next Steps
 
-- [ ] Replace placeholder content in `src/data/site.ts` with real details
-- [ ] Add profile photo, project images and resume PDF to `public/`
-- [ ] Add `robots`, `sitemap`, OG image and JSON-LD
+- [x] Set up content system in `portfolio/content/` with Zod validation
+- [x] Add `robots.ts`, `sitemap.ts`, OG image, JSON-LD Person, favicon
+- [x] Create `.github/workflows/deploy.yml` and `wrangler.jsonc`
+- [ ] Replace placeholder content in `portfolio/content/site.json` with real details (projects, education, skills)
+- [ ] Add profile photo, project screenshots, and resume PDF to `portfolio/public/`
+- [ ] Add booking URL (Cal.com or similar) to `portfolio/content/site.json`
+- [ ] Replace OG image SVG with a proper PNG/JPG (1200×630)
 - [ ] Set `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` in GitHub secrets
 - [ ] Confirm `chinmoysarkar.com` custom domain + HTTPS active in Cloudflare
-- [ ] Run Lighthouse on mobile and fix issues
+- [ ] Submit site to Google Search Console and submit the sitemap
+- [ ] Run Lighthouse on mobile and fix any issues below 90
 
 ## Design Rules (owner-mandated)
 

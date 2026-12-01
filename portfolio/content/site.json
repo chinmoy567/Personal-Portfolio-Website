@@ -1,0 +1,139 @@
+{
+  "name": "Chinmoy Sarkar",
+  "title": "Software Developer",
+  "intro": "I'm a Computer Science and Engineering graduate interested in software development and building practical applications. I enjoy solving problems, learning new technologies, and developing reliable software.",
+  "about": [
+    "I studied Computer Science and Engineering and have been building software projects that solve real problems. My work ranges from embedded systems and robotics to web applications.",
+    "When I'm not writing code, I'm usually exploring new tools, reading about system design, or working on side projects. I believe good software is built by understanding the problem first and writing clear, maintainable code."
+  ],
+  "photo": {
+    "src": "/images/photo-placeholder.svg",
+    "alt": "Chinmoy Sarkar",
+    "width": 400,
+    "height": 500
+  },
+  "resumeUrl": "/resume.pdf",
+  "email": "chinmoy6667@gmail.com",
+  "bookingUrl": "TODO: Add booking URL (e.g. https://cal.com/chinmoy)",
+  "social": [
+    {
+      "platform": "LinkedIn",
+      "url": "https://www.linkedin.com/in/chinmoy6667/",
+      "visible": true
+    },
+    {
+      "platform": "GitHub",
+      "url": "https://github.com/chinmoy567",
+      "visible": true
+    },
+    {
+      "platform": "Email",
+      "url": "mailto:chinmoy6667@gmail.com",
+      "visible": true
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/chinmoy.sarkar.127818",
+      "visible": false
+    },
+    {
+      "platform": "Instagram",
+      "url": "https://www.instagram.com/chinmoy66667/",
+      "visible": false
+    }
+  ],
+  "projects": [
+    {
+      "title": "TODO: Rescue Robot Project",
+      "description": "TODO: Add description of the rescue robot project — what it does, the problem it solves, and your role in building it.",
+      "image": {
+        "src": "/images/project-placeholder.svg",
+        "alt": "TODO: Rescue robot project screenshot",
+        "width": 1200,
+        "height": 750
+      },
+      "tech": ["TODO: Add technologies"],
+      "github": "https://github.com/chinmoy567",
+      "order": 0
+    },
+    {
+      "title": "TODO: Project Two",
+      "description": "TODO: Add description of the second project.",
+      "image": {
+        "src": "/images/project-placeholder.svg",
+        "alt": "TODO: Project two screenshot",
+        "width": 1200,
+        "height": 750
+      },
+      "tech": ["TODO: Add technologies"],
+      "github": "https://github.com/chinmoy567",
+      "order": 1
+    },
+    {
+      "title": "TODO: Project Three",
+      "description": "TODO: Add description of the third project.",
+      "image": {
+        "src": "/images/project-placeholder.svg",
+        "alt": "TODO: Project three screenshot",
+        "width": 1200,
+        "height": 750
+      },
+      "tech": ["TODO: Add technologies"],
+      "github": "https://github.com/chinmoy567",
+      "order": 2
+    },
+    {
+      "title": "TODO: Project Four",
+      "description": "TODO: Add description of the fourth project.",
+      "image": {
+        "src": "/images/project-placeholder.svg",
+        "alt": "TODO: Project four screenshot",
+        "width": 1200,
+        "height": 750
+      },
+      "tech": ["TODO: Add technologies"],
+      "github": "https://github.com/chinmoy567",
+      "order": 3
+    }
+  ],
+  "education": [
+    {
+      "degree": "TODO: B.Tech in Computer Science and Engineering",
+      "institution": "TODO: University name",
+      "year": "TODO: Graduation year",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["TODO: Add languages"]
+    },
+    {
+      "category": "Frontend",
+      "items": ["TODO: Add frontend skills"]
+    },
+    {
+      "category": "Backend",
+      "items": ["TODO: Add backend skills"]
+    },
+    {
+      "category": "Databases",
+      "items": ["TODO: Add databases"]
+    },
+    {
+      "category": "Tools & Platforms",
+      "items": ["TODO: Add tools"]
+    }
+  ],
+  "experience": [],
+  "sectionOrder": [
+    { "id": "hero", "visible": true },
+    { "id": "about", "visible": true },
+    { "id": "projects", "visible": true },
+    { "id": "education", "visible": true },
+    { "id": "skills", "visible": true },
+    { "id": "experience", "visible": true },
+    { "id": "contact", "visible": true }
+  ]
+}

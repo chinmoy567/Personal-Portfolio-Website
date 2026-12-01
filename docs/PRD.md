@@ -118,7 +118,7 @@ Priority: **P0** launch-blocking, **P1** should have, **P2** nice to have.
 - Copyright line with year, social links, no extra navigation. "Back to top" link (P2).
 
 ### 6.9 Cross-cutting
-- FR-G1: All personal content lives in `src/data/site.ts` with typed interfaces. Components contain no hard-coded personal facts.
+- FR-G1: All personal content lives in `content/site.json` and `content/seo.json`, validated at build time by Zod schemas in `src/lib/schema.ts`. Components contain no hard-coded personal facts.
 - FR-G2: Skip-to-content link for keyboard users even without a navbar (P1).
 - FR-G3: Smooth scroll only if `prefers-reduced-motion` is not set (and not needed without a navbar).
 - FR-G4: Custom 404 page (`not-found.tsx`) that links back home (P1).
