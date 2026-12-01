@@ -20,7 +20,7 @@ A fast, secure, single-page portfolio that presents Chinmoy Sarkar as a Computer
 2. Showcase real projects, led by the rescue robot project, with evidence (screenshots, repo links, demos).
 3. Rank for the owner's name ("Chinmoy Sarkar") and appear well in link previews (LinkedIn, WhatsApp, Slack).
 4. Meet Lighthouse ≥ 90 on Performance, Accessibility, Best Practices and SEO (mobile).
-5. Keep all content editable from one file (`src/data/site.ts`) with no code changes.
+5. Keep **all** content editable with no code changes: text, images, links, projects, skills, section order and visibility. Content lives in data files (`content/`) and `public/`; owner details are recorded in `docs/OWNER-INFO.md`. Whether editing happens by file or through a browser editor is an open question (§13).
 
 ### Non-Goals
 - Blog, CMS, login, comments, analytics dashboards.

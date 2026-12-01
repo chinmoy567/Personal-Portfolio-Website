@@ -52,6 +52,9 @@ Before finishing any change: `npm run lint` and `npm run build` must pass.
 ## Content Rules
 
 - Keep personal content (name, bio, projects, skills, experience, links, contact) in `src/data/site.ts`, not hard-coded across components.
+- **Owner requirement: every piece of content must be editable without changing component code.** That means all text, images, links, projects, skills, experience, section visibility and order. Components only render data; they never contain personal facts, URLs, image paths or copy.
+- Store content as plain data files in `content/` (JSON or Markdown) and images in `public/`, so the owner edits a file or replaces an image and nothing else. Images are referenced by path from the data, with `alt` text in the data too.
+- Owner facts and confirmed links live in `docs/OWNER-INFO.md`; use them as the source and keep them in sync.
 - Do not invent facts, employers, projects, metrics or testimonials. Ask the owner or use clearly marked placeholders.
 - Typical sections: Hero, About, Skills, Projects, Experience, Contact, footer with social links.
 
