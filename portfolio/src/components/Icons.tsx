@@ -158,12 +158,31 @@ export function InstagramIcon({ className = "w-5 h-5" }: IconProps) {
   );
 }
 
+export function WhatsAppIcon({ className = "w-5 h-5" }: IconProps) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z" />
+      <path d="M8.5 8.5c0 3.9 3.1 7 7 7l1.5-1.8-2.2-1.2-1 .8c-1-.4-1.9-1.3-2.3-2.3l.8-1-1.2-2.2z" />
+    </svg>
+  );
+}
+
 const iconMap: Record<string, React.ComponentType<IconProps>> = {
   LinkedIn: LinkedInIcon,
   GitHub: GitHubIcon,
   Email: EmailIcon,
   Facebook: FacebookIcon,
   Instagram: InstagramIcon,
+  WhatsApp: WhatsAppIcon,
 };
 
 export function SocialIcon({

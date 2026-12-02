@@ -1,8 +1,7 @@
 import { site } from "@/lib/content";
-import { SocialIcon, ArrowUpIcon } from "./Icons";
+import { ArrowUpIcon } from "./Icons";
 
 export function Footer() {
-  const visibleSocials = site.social.filter((s) => s.visible);
   const year = new Date().getFullYear();
 
   return (
@@ -19,21 +18,6 @@ export function Footer() {
           Back to top
           <ArrowUpIcon className="w-3 h-3" />
         </a>
-
-        <div className="flex items-center gap-5">
-          {visibleSocials.map((link) => (
-            <a
-              key={link.platform}
-              href={link.url}
-              target={link.url.startsWith("mailto:") ? undefined : "_blank"}
-              rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-              className="text-mint/50 hover:text-teal transition-colors duration-200"
-              aria-label={link.platform}
-            >
-              <SocialIcon platform={link.platform} className="w-5 h-5" />
-            </a>
-          ))}
-        </div>
       </div>
     </footer>
   );

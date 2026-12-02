@@ -42,6 +42,12 @@
       "url": "https://www.instagram.com/chin.mo.y/",
       "visible": true,
       "showInHero": false
+    },
+    {
+      "platform": "WhatsApp",
+      "url": "https://wa.me/8801330398782",
+      "visible": true,
+      "showInHero": false
     }
   ],
   "projects": [
