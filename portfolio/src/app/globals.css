@@ -25,6 +25,12 @@ dd {
   text-wrap: pretty;
 }
 
+.edu-list li,
+.edu-list p {
+  text-align: left;
+  text-align-last: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

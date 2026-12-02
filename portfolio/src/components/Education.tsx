@@ -6,7 +6,7 @@ export function Education() {
 
   return (
     <Section id="education" heading="Education">
-      <ol className="mx-auto max-w-3xl space-y-6">
+      <ol className="mx-auto max-w-2xl space-y-6 text-left edu-list">
         {site.education.map((edu, i) => (
           <li key={i} className="flex items-start gap-4">
             <span
