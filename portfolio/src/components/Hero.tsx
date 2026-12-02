@@ -57,7 +57,7 @@ export function Hero() {
           alt={site.photo.alt}
           width={site.photo.width}
           height={site.photo.height}
-          className="hero-in mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover"
+          className="hero-in mx-auto aspect-square w-56 rounded-full border-2 border-mint/20 object-cover"
           fetchPriority="high"
         />
       </div>
