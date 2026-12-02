@@ -6,30 +6,30 @@ export function Education() {
 
   return (
     <Section id="education" heading="Education">
-      <div className="mx-auto flex max-w-2xl flex-col gap-4">
+      <ol className="mx-auto max-w-3xl divide-y divide-mint/10 border-y border-mint/10">
         {site.education.map((edu, i) => (
-          <article
+          <li
             key={i}
-            className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-6"
+            className="grid gap-1 py-6 sm:grid-cols-[11rem_1fr] sm:gap-8"
           >
-            <p className="rounded-lg border border-mint/15 px-3 py-1 font-mono text-sm text-teal">
-              {edu.year}
-            </p>
-            <h3 className="mt-4 text-xl font-semibold text-mint">{edu.degree}</h3>
-            <p className="mt-2 text-mint/75">{edu.institution}</p>
-            {edu.cgpa && (
-              <p className="mt-3 font-mono text-sm text-mint/60">CGPA {edu.cgpa}</p>
-            )}
-            {edu.highlights && edu.highlights.length > 0 && (
-              <ul className="mt-4 space-y-1 text-mint/70">
-                {edu.highlights.map((h, j) => (
-                  <li key={j}>{h}</li>
-                ))}
-              </ul>
-            )}
-          </article>
+            <p className="font-mono text-sm text-teal sm:pt-1">{edu.year}</p>
+            <div>
+              <h3 className="text-lg font-semibold text-mint">{edu.institution}</h3>
+              <p className="mt-1 text-mint/75">{edu.degree}</p>
+              {edu.cgpa && (
+                <p className="mt-2 font-mono text-sm text-mint/60">CGPA {edu.cgpa}</p>
+              )}
+              {edu.highlights && edu.highlights.length > 0 && (
+                <ul className="mt-3 space-y-1 text-mint/70">
+                  {edu.highlights.map((h, j) => (
+                    <li key={j}>{h}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </Section>
   );
 }

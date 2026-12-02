@@ -131,10 +131,22 @@
   ],
   "education": [
     {
-      "degree": "Bachelor of Science in Computer Science and Engineering",
-      "institution": "Bangladesh Army International University of Science and Technology (BAIUST), Cumilla",
-      "year": "Graduated 2026",
+      "degree": "BSc, Computer Science and Engineering",
+      "institution": "Bangladesh Army International University of Science and Technology (BAIUST)",
+      "year": "Oct 2022 – Sep 2026",
       "cgpa": "3.33/4.00",
+      "highlights": []
+    },
+    {
+      "degree": "Higher Secondary Certificate (HSC), Science",
+      "institution": "Meah Bazar College, Cumilla",
+      "year": "2018 – 2020",
+      "highlights": []
+    },
+    {
+      "degree": "Secondary School Certificate (SSC), Science",
+      "institution": "Cumilla Modern High School",
+      "year": "2014 – 2018",
       "highlights": []
     }
   ],
