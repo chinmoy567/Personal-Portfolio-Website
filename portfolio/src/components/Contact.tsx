@@ -8,7 +8,7 @@ export function Contact() {
 
   return (
     <Section id="contact" heading="Contact">
-      <p className="max-w-xl text-lg leading-relaxed text-mint/80">
+      <p className="mx-auto max-w-xl text-lg leading-relaxed text-mint/80">
         The quickest way to reach me is email.
       </p>
       <a
@@ -17,7 +17,7 @@ export function Contact() {
       >
         {site.email}
       </a>
-      <div className="mt-10 flex flex-wrap gap-4">
+      <div className="mt-10 flex flex-wrap justify-center gap-4">
         {!isBookingPlaceholder && (
           <a
             href={site.bookingUrl}

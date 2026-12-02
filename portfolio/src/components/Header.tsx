@@ -14,7 +14,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-mint/10 bg-ink/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 w-full max-w-[1100px] items-center justify-between px-6">
+      <div className="mx-auto flex h-16 w-full max-w-[1100px] items-center justify-center gap-8 px-6">
         <a href="#hero" className="font-medium text-mint transition-colors duration-200 hover:text-teal">
           {site.name}
         </a>

@@ -8,7 +8,7 @@ export function Education() {
     <Section id="education" heading="Education">
       <div className="space-y-10">
         {site.education.map((edu, i) => (
-          <div key={i} className="grid gap-2 sm:grid-cols-[1fr_auto] sm:gap-8">
+          <div key={i} className="flex flex-col items-center gap-2">
             <div>
               <h3 className="text-lg font-medium text-mint">{edu.degree}</h3>
               <p className="mt-1 text-mint/75">{edu.institution}</p>
@@ -16,7 +16,7 @@ export function Education() {
                 <p className="mt-1 font-mono text-sm text-teal">CGPA {edu.cgpa}</p>
               )}
               {edu.highlights && edu.highlights.length > 0 && (
-                <ul className="mt-3 space-y-1 text-mint/70">
+                <ul className="mt-3 space-y-1 mx-auto text-mint/70">
                   {edu.highlights.map((h, j) => (
                     <li key={j}>{h}</li>
                   ))}

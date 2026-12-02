@@ -9,7 +9,7 @@ export function Experience() {
     <Section id="experience" heading="Experience">
       <div className="space-y-12">
         {site.experience.map((exp, i) => (
-          <div key={i} className="grid gap-2 sm:grid-cols-[1fr_auto] sm:gap-8">
+          <div key={i} className="flex flex-col items-center gap-2">
             <div>
               <h3 className="text-lg font-medium text-mint">{exp.role}</h3>
               <p className="mt-1 text-mint/75">
@@ -26,7 +26,7 @@ export function Experience() {
                   </a>
                 )}
               </p>
-              <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-5 leading-relaxed text-mint/75 marker:text-teal">
+              <ul className="mx-auto mt-4 max-w-2xl list-none space-y-3 leading-relaxed text-mint/75 marker:text-teal">
                 {exp.bullets.map((bullet, j) => (
                   <li key={j}>{bullet}</li>
                 ))}

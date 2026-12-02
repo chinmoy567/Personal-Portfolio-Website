@@ -6,8 +6,8 @@ export function Hero() {
 
   return (
     <section id="hero" className="scroll-mt-16 py-16 md:py-28">
-      <div className="grid items-center gap-12 md:grid-cols-[1fr_320px] md:gap-16">
-        <div>
+      <div className="mx-auto flex max-w-3xl flex-col-reverse items-center gap-12">
+        <div className="flex flex-col items-center">
           <p className="font-mono text-sm text-teal">{site.title}</p>
           <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-mint md:text-7xl">
             {site.name}
@@ -16,7 +16,7 @@ export function Hero() {
             {site.intro}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href={site.resumeUrl}
               download
@@ -33,7 +33,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="mt-10 flex items-center gap-5">
+          <ul className="mt-10 flex items-center justify-center gap-5">
             {visibleSocials.map((link) => (
               <li key={link.platform}>
                 <a
@@ -56,7 +56,7 @@ export function Hero() {
           alt={site.photo.alt}
           width={site.photo.width}
           height={site.photo.height}
-          className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover md:w-full"
+          className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover"
           fetchPriority="high"
         />
       </div>

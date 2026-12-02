@@ -5,7 +5,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const hasImage = !project.image.src.includes("placeholder");
 
   return (
-    <article className="flex flex-col rounded-2xl border border-mint/10 bg-navy/20 p-6 transition-colors duration-200 hover:border-teal/60">
+    <article className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-6 transition-colors duration-200 hover:border-teal/60">
       {hasImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -23,12 +23,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       )}
       <h3 className="text-xl font-semibold leading-snug text-mint">{project.title}</h3>
       <p className="mt-3 leading-relaxed text-mint/75">{project.description}</p>
-      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm text-teal">
+      <ul className="mt-5 flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-sm text-teal">
         {project.tech.map((t) => (
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <div className="mt-auto flex items-center gap-6 pt-6 text-sm">
+      <div className="mt-auto flex items-center justify-center gap-6 pt-6 text-sm">
         <a
           href={project.github}
           target="_blank"

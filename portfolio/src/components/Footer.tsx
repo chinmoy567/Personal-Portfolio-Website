@@ -7,7 +7,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-mint/10 py-8">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col items-center justify-center gap-4">
         <p className="text-sm text-mint/50">
           &copy; {year} {site.name}
         </p>
