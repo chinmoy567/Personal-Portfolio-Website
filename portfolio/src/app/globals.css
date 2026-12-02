@@ -22,7 +22,6 @@ li,
 dd {
   text-align: justify;
   text-align-last: center;
-  hyphens: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
