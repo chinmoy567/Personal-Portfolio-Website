@@ -12,7 +12,15 @@ export function Footer() {
           &copy; {year} {site.name}
         </p>
 
-        <div className="flex items-center gap-4">
+        <a
+          href="#hero"
+          className="inline-flex items-center gap-1 text-sm text-mint/50 hover:text-teal transition-colors duration-200"
+        >
+          Back to top
+          <ArrowUpIcon className="w-3 h-3" />
+        </a>
+
+        <div className="flex items-center gap-5">
           {visibleSocials.map((link) => (
             <a
               key={link.platform}
@@ -26,14 +34,6 @@ export function Footer() {
             </a>
           ))}
         </div>
-
-        <a
-          href="#hero"
-          className="inline-flex items-center gap-1 text-sm text-mint/50 hover:text-teal transition-colors duration-200"
-        >
-          Back to top
-          <ArrowUpIcon className="w-3 h-3" />
-        </a>
       </div>
     </footer>
   );

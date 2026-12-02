@@ -34,12 +34,14 @@
     {
       "platform": "Facebook",
       "url": "https://www.facebook.com/chinmoy.sarkar.127818",
-      "visible": false
+      "visible": true,
+      "showInHero": false
     },
     {
       "platform": "Instagram",
-      "url": "https://www.instagram.com/chinmoy66667/",
-      "visible": false
+      "url": "https://www.instagram.com/chin.mo.y/",
+      "visible": true,
+      "showInHero": false
     }
   ],
   "projects": [

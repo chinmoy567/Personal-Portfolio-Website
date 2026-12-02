@@ -2,7 +2,7 @@ import { site } from "@/lib/content";
 import { SocialIcon, DownloadIcon } from "./Icons";
 
 export function Hero() {
-  const visibleSocials = site.social.filter((s) => s.visible);
+  const visibleSocials = site.social.filter((s) => s.visible && s.showInHero !== false);
 
   return (
     <section id="hero" className="scroll-mt-16 py-16 md:py-28">

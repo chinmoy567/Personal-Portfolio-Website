@@ -11,6 +11,7 @@ const SocialLinkSchema = z.object({
   platform: z.string().min(1),
   url: z.string().url(),
   visible: z.boolean(),
+  showInHero: z.boolean().optional(),
 });
 
 const ProjectSchema = z.object({
