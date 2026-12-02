@@ -1,18 +1,11 @@
 @import "tailwindcss";
 
-:root {
+@theme {
   --color-ink: #131B2B;
   --color-navy: #2F4A63;
   --color-teal: #5B91A3;
   --color-mint: #CFEAE0;
-}
-
-@theme inline {
-  --color-ink: var(--color-ink);
-  --color-navy: var(--color-navy);
-  --color-teal: var(--color-teal);
-  --color-mint: var(--color-mint);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
 html {
