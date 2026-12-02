@@ -1,10 +1,10 @@
 {
   "name": "Chinmoy Sarkar",
-  "title": "Software Developer",
-  "intro": "I'm a Computer Science and Engineering graduate interested in software development and building practical applications. I enjoy solving problems, learning new technologies, and developing reliable software.",
+  "title": "Software Developer | AI Systems & Intelligent Agent Development",
+  "intro": "I build full-stack applications and AI-powered systems, and use AI agents and coding tools to ship software faster. Based in Comilla, Bangladesh.",
   "about": [
-    "I studied Computer Science and Engineering and have been building software projects that solve real problems. My work ranges from embedded systems and robotics to web applications.",
-    "When I'm not writing code, I'm usually exploring new tools, reading about system design, or working on side projects. I believe good software is built by understanding the problem first and writing clear, maintainable code."
+    "Software developer experienced in building full-stack applications and AI-powered systems. I work with LLM APIs, AI agents and RAG, and use tools like Claude Code and Codex to speed up development and automate repetitive tasks.",
+    "I'm currently a software engineering intern at DOT-iT in Comilla, and I graduate in Computer Science and Engineering from BAIUST in 2026. I pick up new tools quickly and I'm comfortable working with clients and teams in English."
   ],
   "photo": {
     "src": "/images/photo-placeholder.svg",
@@ -45,95 +45,208 @@
   "projects": [
     {
       "title": "A Fail-Safe Teleoperated Rescue Robot with Two-Way Victim Interaction on Edge Hardware: Design, Implementation and Experimental Evaluation",
-      "description": "TODO: Add description of the rescue robot project — what it does, the problem it solves, and your role in building it.",
+      "description": "A teleoperated rescue robot with a browser dashboard for live video, gas/temperature/sonar/GPS monitoring, AI person detection and two-way victim communication. Command validation and an Arduino dead-man stop enforce safety.",
       "image": {
         "src": "/images/project-placeholder.svg",
-        "alt": "TODO: Rescue robot project screenshot",
+        "alt": "Placeholder image for the rescue robot project",
         "width": 1200,
         "height": 750
       },
-      "tech": ["TODO: Add technologies"],
+      "tech": [
+        "Raspberry Pi",
+        "Arduino",
+        "Python",
+        "WebRTC",
+        "React",
+        "TypeScript"
+      ],
       "github": "https://github.com/chinmoy567",
       "order": 0
     },
     {
-      "title": "TODO: Project Two",
-      "description": "TODO: Add description of the second project.",
+      "title": "College Management System",
+      "description": "A full-stack college platform covering attendance, class routines, exams, notices, chat and learning materials, with 70+ database models.",
       "image": {
         "src": "/images/project-placeholder.svg",
-        "alt": "TODO: Project two screenshot",
+        "alt": "Placeholder image for the college management system",
         "width": 1200,
         "height": 750
       },
-      "tech": ["TODO: Add technologies"],
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Express",
+        "Prisma",
+        "PostgreSQL",
+        "Socket.IO"
+      ],
       "github": "https://github.com/chinmoy567",
       "order": 1
     },
     {
-      "title": "TODO: Project Three",
-      "description": "TODO: Add description of the third project.",
+      "title": "Markdown Diagram Extraction and Editable Diagram Web App",
+      "description": "A web app that extracts Mermaid and ASCII diagrams from Markdown files, lets users edit them visually, and exports to SVG, PNG, PDF, JSON and Mermaid.",
       "image": {
         "src": "/images/project-placeholder.svg",
-        "alt": "TODO: Project three screenshot",
+        "alt": "Placeholder image for the diagram editor web app",
         "width": 1200,
         "height": 750
       },
-      "tech": ["TODO: Add technologies"],
+      "tech": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "React Flow"
+      ],
       "github": "https://github.com/chinmoy567",
       "order": 2
     },
     {
-      "title": "TODO: Project Four",
-      "description": "TODO: Add description of the fourth project.",
+      "title": "Shankar Clothing E-Commerce Website",
+      "description": "A client e-commerce website with separate frontend and backend modules.",
       "image": {
         "src": "/images/project-placeholder.svg",
-        "alt": "TODO: Project four screenshot",
+        "alt": "Placeholder image for the Shankar Clothing website",
         "width": 1200,
         "height": 750
       },
-      "tech": ["TODO: Add technologies"],
+      "tech": [
+        "Next.js",
+        "React",
+        "Tailwind CSS",
+        "Express",
+        "PostgreSQL"
+      ],
       "github": "https://github.com/chinmoy567",
       "order": 3
     }
   ],
   "education": [
     {
-      "degree": "TODO: B.Tech in Computer Science and Engineering",
-      "institution": "TODO: University name",
-      "year": "TODO: Graduation year",
+      "degree": "Bachelor of Science in Computer Science and Engineering",
+      "institution": "Bangladesh Army International University of Science and Technology (BAIUST), Cumilla",
+      "year": "Graduated 2026",
+      "cgpa": "3.33/4.00",
       "highlights": []
     }
   ],
   "skills": [
     {
-      "category": "Languages",
-      "items": ["TODO: Add languages"]
+      "category": "Programming Languages",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "PHP",
+        "C",
+        "C++"
+      ]
     },
     {
       "category": "Frontend",
-      "items": ["TODO: Add frontend skills"]
+      "items": [
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Bootstrap"
+      ]
     },
     {
       "category": "Backend",
-      "items": ["TODO: Add backend skills"]
+      "items": [
+        "Node.js",
+        "Express.js",
+        "NestJS",
+        "Laravel"
+      ]
     },
     {
       "category": "Databases",
-      "items": ["TODO: Add databases"]
+      "items": [
+        "PostgreSQL",
+        "MongoDB",
+        "MySQL",
+        "MariaDB"
+      ]
     },
     {
-      "category": "Tools & Platforms",
-      "items": ["TODO: Add tools"]
+      "category": "AI Development",
+      "items": [
+        "LLM APIs",
+        "AI Agents",
+        "RAG",
+        "LangChain",
+        "LangGraph"
+      ]
+    },
+    {
+      "category": "Development Tools",
+      "items": [
+        "Git",
+        "GitHub"
+      ]
+    },
+    {
+      "category": "Cloud & DevOps",
+      "items": [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Linux",
+        "CI/CD",
+        "Cloudflare"
+      ]
+    },
+    {
+      "category": "Creative Tools",
+      "items": [
+        "Adobe Premiere Pro",
+        "Adobe Photoshop",
+        "Canva"
+      ]
     }
   ],
-  "experience": [],
+  "experience": [
+    {
+      "role": "Software Engineering Intern",
+      "company": "DOT-iT, Cumilla, Bangladesh",
+      "start": "January 2026",
+      "end": "Present",
+      "bullets": [
+        "Built a college management system using Next.js, React, Express, Prisma, and PostgreSQL to support academic and administrative activities.",
+        "Built portfolio websites for doctors using PHP to showcase their professional profiles and services."
+      ]
+    }
+  ],
   "sectionOrder": [
-    { "id": "hero", "visible": true },
-    { "id": "about", "visible": true },
-    { "id": "projects", "visible": true },
-    { "id": "education", "visible": true },
-    { "id": "skills", "visible": true },
-    { "id": "experience", "visible": true },
-    { "id": "contact", "visible": true }
+    {
+      "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "about",
+      "visible": true
+    },
+    {
+      "id": "projects",
+      "visible": true
+    },
+    {
+      "id": "education",
+      "visible": true
+    },
+    {
+      "id": "skills",
+      "visible": true
+    },
+    {
+      "id": "experience",
+      "visible": true
+    },
+    {
+      "id": "contact",
+      "visible": true
+    }
   ]
 }
