@@ -11,17 +11,16 @@ export function Section({ id, heading, children, className = "" }: SectionProps)
     <section
       id={id}
       aria-labelledby={heading ? headingId : undefined}
-      className={`py-14 md:py-20 ${className}`}
+      className={`scroll-mt-16 border-t border-mint/10 py-16 md:py-24 ${className}`}
     >
-      {heading && (
-        <h2
-          id={headingId}
-          className="text-2xl md:text-3xl font-semibold text-mint mb-10 md:mb-14"
-        >
-          {heading}
-        </h2>
-      )}
-      {children}
+      <div className="grid gap-8 md:grid-cols-[220px_1fr] md:gap-12">
+        {heading && (
+          <h2 id={headingId} className="text-2xl font-semibold text-mint md:pt-1">
+            {heading}
+          </h2>
+        )}
+        <div>{children}</div>
+      </div>
     </section>
   );
 }

@@ -1,59 +1,45 @@
 import { site } from "@/lib/content";
 import { Section } from "./Section";
-import { EmailIcon, CalendarIcon, LinkedInIcon } from "./Icons";
+import { CalendarIcon, LinkedInIcon } from "./Icons";
 
 export function Contact() {
   const isBookingPlaceholder = site.bookingUrl.startsWith("TODO");
+  const linkedin = site.social.find((s) => s.platform === "LinkedIn" && s.visible);
 
   return (
-    <Section id="contact" heading="Get in Touch">
-      <div className="max-w-2xl">
-        <p className="text-base md:text-lg text-mint/80 leading-relaxed">
-          Have a project in mind, want to discuss an opportunity, or just want to
-          connect? Feel free to reach out.
-        </p>
-
-        <div className="mt-8 flex flex-col sm:flex-row gap-4">
-          {!isBookingPlaceholder && (
-            <a
-              href={site.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-teal text-ink font-medium rounded-md hover:bg-teal/85 transition-colors duration-200"
-            >
-              <CalendarIcon className="w-5 h-5" />
-              Schedule a Meeting
-            </a>
-          )}
+    <Section id="contact" heading="Contact">
+      <p className="max-w-xl text-lg leading-relaxed text-mint/80">
+        The quickest way to reach me is email.
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        className="mt-4 inline-block break-all text-2xl font-medium text-mint underline decoration-teal decoration-2 underline-offset-8 transition-colors duration-200 hover:text-teal md:text-4xl"
+      >
+        {site.email}
+      </a>
+      <div className="mt-10 flex flex-wrap gap-4">
+        {!isBookingPlaceholder && (
           <a
-            href={`mailto:${site.email}`}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-teal text-teal font-medium rounded-md hover:bg-teal/10 transition-colors duration-200"
+            href={site.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 font-medium text-ink transition-colors duration-200 hover:bg-teal"
           >
-            <EmailIcon className="w-5 h-5" />
-            Send Me an Email
+            <CalendarIcon className="h-4 w-4" />
+            Book a call
           </a>
-        </div>
-
-        <p className="mt-4 text-sm text-mint/60">
-          {site.email}
-        </p>
-
-        <div className="mt-4">
-          {site.social
-            .filter((s) => s.platform === "LinkedIn" && s.visible)
-            .map((s) => (
-              <a
-                key={s.platform}
-                href={s.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm text-teal hover:text-mint transition-colors duration-200"
-              >
-                <LinkedInIcon className="w-4 h-4" />
-                Connect on LinkedIn
-              </a>
-            ))}
-        </div>
+        )}
+        {linkedin && (
+          <a
+            href={linkedin.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-lg border border-mint/20 px-5 py-3 font-medium text-mint transition-colors duration-200 hover:border-teal hover:text-teal"
+          >
+            <LinkedInIcon className="h-4 w-4" />
+            LinkedIn
+          </a>
+        )}
       </div>
     </Section>
   );

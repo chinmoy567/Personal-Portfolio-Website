@@ -5,57 +5,60 @@ export function Hero() {
   const visibleSocials = site.social.filter((s) => s.visible);
 
   return (
-    <section id="hero" className="pt-16 pb-14 md:pt-24 md:pb-20">
-      <div className="flex flex-col md:flex-row md:items-center gap-10 md:gap-16">
-        <div className="shrink-0 mx-auto md:mx-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={site.photo.src}
-            alt={site.photo.alt}
-            width={site.photo.width}
-            height={site.photo.height}
-            className="w-48 h-60 md:w-56 md:h-70 rounded-lg object-cover border-2 border-navy"
-            fetchPriority="high"
-          />
-        </div>
-
-        <div className="text-center md:text-left">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-mint leading-tight">
+    <section id="hero" className="scroll-mt-16 py-16 md:py-28">
+      <div className="grid items-center gap-12 md:grid-cols-[1fr_320px] md:gap-16">
+        <div>
+          <p className="font-mono text-sm text-teal">{site.title}</p>
+          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-mint md:text-7xl">
             {site.name}
           </h1>
-          <p className="mt-3 text-lg md:text-xl text-teal font-medium">
-            {site.title}
-          </p>
-          <p className="mt-4 text-base md:text-lg text-mint/80 max-w-lg leading-relaxed">
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mint/80">
             {site.intro}
           </p>
 
-          <div className="mt-6 flex items-center gap-4 justify-center md:justify-start">
-            {visibleSocials.map((link) => (
-              <a
-                key={link.platform}
-                href={link.url}
-                target={link.url.startsWith("mailto:") ? undefined : "_blank"}
-                rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="text-teal hover:text-mint transition-colors duration-200"
-                aria-label={link.platform}
-              >
-                <SocialIcon platform={link.platform} className="w-6 h-6" />
-              </a>
-            ))}
-          </div>
-
-          <div className="mt-6">
+          <div className="mt-10 flex flex-wrap items-center gap-4">
             <a
               href={site.resumeUrl}
               download
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-teal text-ink font-medium rounded-md hover:bg-teal/85 transition-colors duration-200"
+              className="inline-flex items-center gap-2 rounded-lg bg-mint px-5 py-3 font-medium text-ink transition-colors duration-200 hover:bg-teal"
             >
-              <DownloadIcon className="w-4 h-4" />
-              Download Resume (PDF)
+              <DownloadIcon className="h-4 w-4" />
+              Download resume
+            </a>
+            <a
+              href="#projects"
+              className="rounded-lg border border-mint/20 px-5 py-3 font-medium text-mint transition-colors duration-200 hover:border-teal hover:text-teal"
+            >
+              See projects
             </a>
           </div>
+
+          <ul className="mt-10 flex items-center gap-5">
+            {visibleSocials.map((link) => (
+              <li key={link.platform}>
+                <a
+                  href={link.url}
+                  target={link.url.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={link.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  className="text-mint/60 transition-colors duration-200 hover:text-teal"
+                  aria-label={link.platform}
+                >
+                  <SocialIcon platform={link.platform} className="h-5 w-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={site.photo.src}
+          alt={site.photo.alt}
+          width={site.photo.width}
+          height={site.photo.height}
+          className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover md:w-full"
+          fetchPriority="high"
+        />
       </div>
     </section>
   );

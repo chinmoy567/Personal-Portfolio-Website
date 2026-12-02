@@ -1,55 +1,54 @@
 import type { Project } from "@/lib/schema";
 import { GitHubIcon, ExternalLinkIcon } from "./Icons";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const hasImage = !project.image.src.includes("placeholder");
+
   return (
-    <article className="bg-navy/40 border border-navy rounded-lg overflow-hidden hover:-translate-y-1 transition-transform duration-200">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={project.image.src}
-        alt={project.image.alt}
-        width={project.image.width}
-        height={project.image.height}
-        loading="lazy"
-        className="w-full aspect-[16/10] object-cover"
-      />
-      <div className="p-5">
-        <h3 className="text-lg font-semibold text-mint">{project.title}</h3>
-        <p className="mt-2 text-sm text-mint/70 leading-relaxed">
-          {project.description}
+    <article className="flex flex-col rounded-2xl border border-mint/10 bg-navy/20 p-6 transition-colors duration-200 hover:border-teal/60">
+      {hasImage ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.image.src}
+          alt={project.image.alt}
+          width={project.image.width}
+          height={project.image.height}
+          loading="lazy"
+          className="mb-6 aspect-[16/10] w-full rounded-lg object-cover"
+        />
+      ) : (
+        <p className="mb-6 font-mono text-sm text-teal">
+          {String(index + 1).padStart(2, "0")}
         </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <span
-              key={t}
-              className="px-2 py-0.5 text-xs rounded bg-ink/60 text-teal border border-navy"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-        <div className="mt-4 flex items-center gap-4">
+      )}
+      <h3 className="text-xl font-semibold leading-snug text-mint">{project.title}</h3>
+      <p className="mt-3 leading-relaxed text-mint/75">{project.description}</p>
+      <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-sm text-teal">
+        {project.tech.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
+      <div className="mt-auto flex items-center gap-6 pt-6 text-sm">
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-mint transition-colors duration-200 hover:text-teal"
+        >
+          <GitHubIcon className="h-4 w-4" />
+          Source
+        </a>
+        {project.demo && (
           <a
-            href={project.github}
+            href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-teal hover:text-mint transition-colors duration-200"
+            className="inline-flex items-center gap-2 text-mint transition-colors duration-200 hover:text-teal"
           >
-            <GitHubIcon className="w-4 h-4" />
-            View source on GitHub
+            <ExternalLinkIcon className="h-4 w-4" />
+            Live demo
           </a>
-          {project.demo && (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-teal hover:text-mint transition-colors duration-200"
-            >
-              <ExternalLinkIcon className="w-4 h-4" />
-              Live demo
-            </a>
-          )}
-        </div>
+        )}
       </div>
     </article>
   );
