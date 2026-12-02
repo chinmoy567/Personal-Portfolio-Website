@@ -44,7 +44,7 @@
   ],
   "projects": [
     {
-      "title": "TODO: Rescue Robot Project",
+      "title": "A Fail-Safe Teleoperated Rescue Robot with Two-Way Victim Interaction on Edge Hardware: Design, Implementation and Experimental Evaluation",
       "description": "TODO: Add description of the rescue robot project — what it does, the problem it solves, and your role in building it.",
       "image": {
         "src": "/images/project-placeholder.svg",
