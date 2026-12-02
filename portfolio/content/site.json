@@ -9,8 +9,8 @@
   "photo": {
     "src": "/images/photo.webp",
     "alt": "Chinmoy Sarkar holding his capstone thesis in front of the Department of Computer Science and Engineering sign",
-    "width": 800,
-    "height": 1000
+    "width": 512,
+    "height": 640
   },
   "resumeUrl": "/resume.pdf",
   "email": "chinmoy6667@gmail.com",
