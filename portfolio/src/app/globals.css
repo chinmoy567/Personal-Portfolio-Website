@@ -20,9 +20,17 @@ body {
 p,
 li,
 dd {
-  text-align: justify;
-  text-align-last: center;
+  text-align: center;
   text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  p,
+  li,
+  dd {
+    text-align: justify;
+    text-align-last: center;
+  }
 }
 
 .edu-list li,
