@@ -10,7 +10,7 @@ export function Skills() {
         {site.skills.map((group) => (
           <div
             key={group.category}
-            className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-5"
+            className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-5 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-teal/60"
           >
             <h3 className="font-mono text-sm text-teal">{group.category}</h3>
             <ul className="mt-4 flex flex-wrap justify-center gap-2">

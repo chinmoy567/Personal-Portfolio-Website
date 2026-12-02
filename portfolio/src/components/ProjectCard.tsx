@@ -5,7 +5,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const hasImage = !project.image.src.includes("placeholder");
 
   return (
-    <article className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-6 transition-colors duration-200 hover:border-teal/60">
+    <article className="flex flex-col items-center rounded-2xl border border-mint/10 bg-navy/20 p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-teal/60">
       {hasImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

@@ -8,15 +8,15 @@ export function Hero() {
     <section id="hero" className="scroll-mt-16 py-16 md:py-28">
       <div className="mx-auto flex max-w-3xl flex-col-reverse items-center gap-12">
         <div className="flex flex-col items-center">
-          <p className="font-mono text-sm text-teal">{site.title}</p>
-          <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-mint md:text-7xl">
+          <p style={{ "--i": 1 } as React.CSSProperties} className="hero-in font-mono text-sm text-teal">{site.title}</p>
+          <h1 style={{ "--i": 2 } as React.CSSProperties} className="hero-in mt-4 text-5xl font-semibold leading-[1.05] text-mint md:text-7xl">
             {site.name}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mint/80">
+          <p style={{ "--i": 3 } as React.CSSProperties} className="hero-in mt-6 max-w-xl text-lg leading-relaxed text-mint/80">
             {site.intro}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <div style={{ "--i": 4 } as React.CSSProperties} className="hero-in mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
               href={site.resumeUrl}
               download
@@ -33,7 +33,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="mt-10 flex items-center justify-center gap-5">
+          <ul style={{ "--i": 5 } as React.CSSProperties} className="hero-in mt-10 flex items-center justify-center gap-5">
             {visibleSocials.map((link) => (
               <li key={link.platform}>
                 <a
@@ -52,11 +52,12 @@ export function Hero() {
 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
+          style={{ "--i": 0 } as React.CSSProperties}
           src={site.photo.src}
           alt={site.photo.alt}
           width={site.photo.width}
           height={site.photo.height}
-          className="mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover"
+          className="hero-in mx-auto aspect-[4/5] w-64 rounded-2xl border border-mint/10 object-cover"
           fetchPriority="high"
         />
       </div>
